@@ -143,9 +143,9 @@ h2 {
 
 .college-heading {
   display: grid;
-  grid-template-columns: clamp(3.2rem, 7vw, 5.25rem) minmax(0, 1fr);
+  grid-template-columns: 2em minmax(0, 1fr);
   align-items: center;
-  gap: clamp(.8rem, 2vw, 1.4rem);
+  gap: .6em;
   width: min(100%, 46rem);
 }
 
@@ -154,9 +154,10 @@ h2 {
   width: 100%;
   aspect-ratio: 1;
   object-fit: contain;
-  padding: .3rem;
+  padding: 0;
   background: rgba(255, 255, 255, .94);
   border: 1px solid rgba(233, 230, 225, .25);
+  border-radius: 50%;
   box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
 }
 
