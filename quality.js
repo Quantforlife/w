@@ -86,7 +86,7 @@
       phone = matchMedia("(pointer:coarse)").matches ||
               /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     } catch (e) {}
-    if (phone) lower("medium", "phone/tablet");
+    if (phone) lower("low", "phone/tablet");
 
     var conn = navigator.connection || {};
     if (conn.saveData) lower("low", "Data Saver on");
