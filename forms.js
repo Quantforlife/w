@@ -3,7 +3,6 @@
    1. Wires every  [data-form="register" | "contact"]  button to the Google Form
       link set in  VYRON_CONFIG.forms  (see the config block in index.html).
    2. Runs the popup used by the Hackathon "KNOW MORE" button.
-   3. Shows a text box instead of a broken image if the college logo file is missing.
 
    You normally never need to edit this file - paste your links in index.html.
    ========================================================================== */
@@ -91,21 +90,20 @@
     }
   });
 
-  /* ---------- Host logo safety net ----------
-     If assets/branding/college-logo.png is missing or misspelt (file names are
-     case-sensitive online!), show the plain text box instead of a broken-image icon. */
-  var logo = document.querySelector("#organisers img");
-  if (logo) {
-    var showSlot = function () {
-      var slot = document.createElement("div");
-      slot.id = "logoSlot";
-      slot.className = "logo-slot mono";
-      slot.textContent = "OFFICIAL COLLEGE LOGO — TO BE SUPPLIED";
-      logo.parentElement.insertAdjacentElement("afterend", slot);
-      logo.remove();
-    };
-    if (logo.complete && logo.naturalWidth === 0) showSlot();
-    else logo.addEventListener("error", showSlot, { once: true });
+  var collegeLink = document.querySelector("#collegeLink a");
+  if (collegeLink) {
+    try {
+      var collegeUrl = new URL(collegeLink.href);
+      if (collegeUrl.protocol !== "https:" && collegeUrl.protocol !== "http:") {
+        throw new Error("Unsupported protocol");
+      }
+      collegeLink.href = collegeUrl.href;
+      collegeLink.target = "_blank";
+      collegeLink.rel = "noopener noreferrer";
+    } catch (e) {
+      console.warn("[VYRON] Invalid college website URL:", collegeLink.href);
+      collegeLink.remove();
+    }
   }
 
   /* ---------- Tidy up ----------

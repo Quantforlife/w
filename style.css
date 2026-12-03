@@ -142,27 +142,47 @@ h2 {
 }
 
 .college-heading {
-  display: grid;
-  grid-template-columns: 2em minmax(0, 1fr);
-  align-items: center;
-  gap: .6em;
   width: min(100%, 46rem);
 }
 
-.college-heading img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  padding: 0;
-  background: rgba(255, 255, 255, .94);
-  border: 1px solid rgba(233, 230, 225, .25);
-  border-radius: 50%;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+.college-site-slot {
+  display: inline-flex;
+  margin-left: .35em;
+  vertical-align: .12em;
 }
 
-.college-heading span {
-  min-width: 0;
+.college-heading .college-site-slot .link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8em;
+  height: 1.8em;
+  overflow: hidden;
+  padding: 0;
+  color: transparent;
+  font-size: .72em;
+  letter-spacing: 0;
+  background: rgba(233, 230, 225, .05);
+  border: 1px solid rgba(233, 230, 225, .35);
+  border-radius: 50%;
+}
+
+.college-heading .college-site-slot .link::before {
+  content: "↗";
+  position: absolute;
+  color: var(--mu);
+  font: 500 1em/1 var(--sans);
+}
+
+.college-heading .college-site-slot .link:hover {
+  color: transparent;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.college-heading .college-site-slot .link:hover::before {
+  color: var(--of);
 }
 
 dd {
@@ -451,14 +471,6 @@ section {
 
 .cards .tba {
   color: var(--mu);
-}
-
-/* Organisers */
-.logo-slot {
-  border: 1px dashed var(--mu);
-  padding: 2rem;
-  margin: 1rem 0;
-  max-width: 22rem;
 }
 
 /* Closing section */
