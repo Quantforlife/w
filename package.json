@@ -1,0 +1,26 @@
+{
+  "name": "vyron-summit",
+  "version": "1.0.0",
+  "description": "VYRON SUMMIT - A summit exploring artificial intelligence, emerging technologies, business and innovation",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild speed-insights.js --bundle --outfile=speed-insights.bundle.js --format=iife",
+    "postinstall": "npm run build",
+    "dev": "npx serve .",
+    "lint": "echo 'No linter configured'"
+  },
+  "keywords": [
+    "vyron",
+    "summit",
+    "ai",
+    "technology"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
