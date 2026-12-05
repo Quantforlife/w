@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+*.log
+.DS_Store
+.vercel
+.cache
+
+# Optional: Keep the bundle committed since it's needed for deployment
+# If you prefer to build during deployment, uncomment the line below:
+# speed-insights.bundle.js
